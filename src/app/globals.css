@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  /* Apna Punjab brand: field green + wheat saffron, Khatra red for danger */
+  --color-brand-50: #ecfdf3;
+  --color-brand-100: #d1fae1;
+  --color-brand-200: #a6f3c6;
+  --color-brand-300: #6be6a5;
+  --color-brand-400: #2fcf80;
+  --color-brand-500: #0fb466;
+  --color-brand-600: #069253;
+  --color-brand-700: #077446;
+  --color-brand-800: #0b5c3a;
+  --color-brand-900: #0b4b31;
+  --color-brand-950: #022a1a;
+
+  --color-saffron-50: #fff8eb;
+  --color-saffron-100: #ffecc6;
+  --color-saffron-200: #ffd788;
+  --color-saffron-300: #ffbd4a;
+  --color-saffron-400: #ffa320;
+  --color-saffron-500: #f98107;
+  --color-saffron-600: #dd5c02;
+
+  --color-khatra-50: #fff1f1;
+  --color-khatra-100: #ffe1e1;
+  --color-khatra-500: #ef4444;
+  --color-khatra-600: #dc2626;
+  --color-khatra-700: #b91c1c;
+
+  --color-cream: #fbf8f1;
+  --color-ink: #13201a;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: var(--font-nastaliq), var(--font-jakarta), serif;
+
+  --animate-pulse-ring: pulse-ring 2s cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-blink: blink 1.2s ease-in-out infinite;
+
+  @keyframes pulse-ring {
+    0% { transform: scale(0.9); opacity: 0.7; }
+    100% { transform: scale(1.7); opacity: 0; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Urdu: Nastaliq needs generous line height */
+html[lang="ur"] body {
+  font-family: var(--font-urdu);
+  line-height: 2.1;
+}
+html[lang="ur"] :is(h1, h2, h3) {
+  line-height: 1.95;
+}
+html[lang="ur"] .font-latin {
+  font-family: var(--font-sans);
+  line-height: 1.5;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+
+/* subtle paper grain for hero sections */
+.grain {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
